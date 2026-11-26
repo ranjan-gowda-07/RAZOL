@@ -15,10 +15,11 @@ const configuredOrigins = (process.env.FRONTEND_ORIGIN || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+const deployedOrigins = ["https://razol-frontend.onrender.com"];
 const developmentOrigins = process.env.NODE_ENV === "production"
   ? []
   : ["http://localhost:5173", "http://127.0.0.1:5173"];
-const allowedOrigins = new Set([...developmentOrigins, ...configuredOrigins]);
+const allowedOrigins = new Set([...deployedOrigins, ...developmentOrigins, ...configuredOrigins]);
 
 app.use(cors({
   origin(origin, callback) {
